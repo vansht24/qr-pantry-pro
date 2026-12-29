@@ -1,0 +1,572 @@
+{
+  "audit_logs": {
+    "columns": {
+      "action": "VARCHAR(128)",
+      "created_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "details": "TEXT?",
+      "id": "UUID",
+      "org_id": "UUID?",
+      "user_id": "INTEGER?"
+    },
+    "fk": {
+      "org_id": [
+        "organizations.id",
+        "SET NULL"
+      ],
+      "user_id": [
+        "users.id",
+        "SET NULL"
+      ]
+    },
+    "pk": [
+      "id"
+    ],
+    "unique": []
+  },
+  "bill_items": {
+    "columns": {
+      "bill_id": "UUID",
+      "created_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "id": "UUID",
+      "org_id": "UUID",
+      "product_id": "UUID",
+      "quantity": "INTEGER",
+      "total_price": "NUMERIC(10, 2)",
+      "unit_price": "NUMERIC(10, 2)"
+    },
+    "fk": {
+      "bill_id": [
+        "bills.id",
+        "CASCADE"
+      ],
+      "org_id": [
+        "organizations.id",
+        "CASCADE"
+      ],
+      "product_id": [
+        "products.id",
+        "CASCADE"
+      ]
+    },
+    "pk": [
+      "id"
+    ],
+    "unique": []
+  },
+  "bills": {
+    "columns": {
+      "bill_number": "TEXT",
+      "created_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "customer_id": "UUID?",
+      "discount_amount": "NUMERIC(10, 2)?",
+      "final_amount": "NUMERIC(10, 2)",
+      "finalized_at": "TIMESTAMP WITHOUT TIME ZONE?",
+      "finalized_by": "TEXT?",
+      "id": "UUID",
+      "org_id": "UUID",
+      "payment_method": "TEXT?",
+      "tax_amount": "NUMERIC(10, 2)?",
+      "total_amount": "NUMERIC(10, 2)"
+    },
+    "fk": {
+      "customer_id": [
+        "customers.id",
+        "NO ACTION"
+      ],
+      "org_id": [
+        "organizations.id",
+        "CASCADE"
+      ]
+    },
+    "pk": [
+      "id"
+    ],
+    "unique": [
+      [
+        "bill_number"
+      ]
+    ]
+  },
+  "credit_notes": {
+    "columns": {
+      "amount": "NUMERIC(10, 2)",
+      "bill_id": "UUID",
+      "created_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "id": "UUID",
+      "org_id": "UUID",
+      "reason": "TEXT?"
+    },
+    "fk": {
+      "bill_id": [
+        "bills.id",
+        "CASCADE"
+      ],
+      "org_id": [
+        "organizations.id",
+        "CASCADE"
+      ]
+    },
+    "pk": [
+      "id"
+    ],
+    "unique": []
+  },
+  "customers": {
+    "columns": {
+      "address": "TEXT?",
+      "created_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "email": "TEXT?",
+      "id": "UUID",
+      "name": "TEXT",
+      "org_id": "UUID",
+      "phone": "TEXT?"
+    },
+    "fk": {
+      "org_id": [
+        "organizations.id",
+        "CASCADE"
+      ]
+    },
+    "pk": [
+      "id"
+    ],
+    "unique": []
+  },
+  "held_bills": {
+    "columns": {
+      "cashier_id": "INTEGER?",
+      "created_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "customer_id": "UUID?",
+      "discount_percent": "NUMERIC(5, 2)?",
+      "expires_at": "TIMESTAMP WITHOUT TIME ZONE?",
+      "hold_name": "TEXT",
+      "id": "UUID",
+      "items": "TEXT",
+      "notes": "TEXT?",
+      "org_id": "UUID",
+      "subtotal": "NUMERIC(10, 2)",
+      "tax_percent": "NUMERIC(5, 2)?",
+      "terminal_id": "UUID?"
+    },
+    "fk": {
+      "cashier_id": [
+        "users.id",
+        "NO ACTION"
+      ],
+      "customer_id": [
+        "customers.id",
+        "NO ACTION"
+      ],
+      "org_id": [
+        "organizations.id",
+        "CASCADE"
+      ],
+      "terminal_id": [
+        "pos_terminals.id",
+        "NO ACTION"
+      ]
+    },
+    "pk": [
+      "id"
+    ],
+    "unique": []
+  },
+  "inventory_transactions": {
+    "columns": {
+      "created_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "id": "UUID",
+      "notes": "TEXT?",
+      "org_id": "UUID",
+      "product_id": "UUID",
+      "quantity": "INTEGER",
+      "reference_id": "TEXT?",
+      "reference_type": "TEXT?",
+      "transaction_type": "TEXT"
+    },
+    "fk": {
+      "org_id": [
+        "organizations.id",
+        "CASCADE"
+      ],
+      "product_id": [
+        "products.id",
+        "CASCADE"
+      ]
+    },
+    "pk": [
+      "id"
+    ],
+    "unique": []
+  },
+  "offline_queue": {
+    "columns": {
+      "attempts": "INTEGER?",
+      "bill_data": "TEXT",
+      "created_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "error_message": "TEXT?",
+      "id": "UUID",
+      "local_id": "TEXT",
+      "org_id": "UUID",
+      "status": "TEXT",
+      "synced_at": "TIMESTAMP WITHOUT TIME ZONE?"
+    },
+    "fk": {
+      "org_id": [
+        "organizations.id",
+        "CASCADE"
+      ]
+    },
+    "pk": [
+      "id"
+    ],
+    "unique": []
+  },
+  "organizations": {
+    "columns": {
+      "business_address": "TEXT?",
+      "business_city": "TEXT?",
+      "business_pin": "TEXT?",
+      "business_state": "TEXT?",
+      "created_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "gst_number": "TEXT?",
+      "id": "UUID",
+      "is_developer": "BOOLEAN",
+      "kyc_status": "TEXT?",
+      "msme_number": "TEXT?",
+      "name": "TEXT",
+      "owner_email": "TEXT?",
+      "owner_name": "TEXT?",
+      "owner_phone": "TEXT?",
+      "payment_status": "TEXT?",
+      "plan_name": "TEXT?",
+      "subscription_id": "TEXT?",
+      "verification_notes": "TEXT?",
+      "verified_at": "TIMESTAMP WITHOUT TIME ZONE?",
+      "verified_by": "INTEGER?"
+    },
+    "fk": {
+      "verified_by": [
+        "users.id",
+        "SET NULL"
+      ]
+    },
+    "pk": [
+      "id"
+    ],
+    "unique": []
+  },
+  "permissions": {
+    "columns": {
+      "description": "TEXT?",
+      "id": "INTEGER",
+      "name": "VARCHAR(128)"
+    },
+    "fk": {},
+    "pk": [
+      "id"
+    ],
+    "unique": [
+      [
+        "name"
+      ]
+    ]
+  },
+  "pos_shifts": {
+    "columns": {
+      "cash_variance": "NUMERIC(10, 2)?",
+      "cashier_id": "INTEGER?",
+      "closing_cash": "NUMERIC(10, 2)?",
+      "created_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "expected_cash": "NUMERIC(10, 2)?",
+      "id": "UUID",
+      "notes": "TEXT?",
+      "opening_cash": "NUMERIC(10, 2)?",
+      "org_id": "UUID",
+      "shift_end": "TIMESTAMP WITHOUT TIME ZONE?",
+      "shift_start": "TIMESTAMP WITHOUT TIME ZONE",
+      "terminal_id": "UUID",
+      "total_bills": "INTEGER?",
+      "total_sales": "NUMERIC(10, 2)?"
+    },
+    "fk": {
+      "cashier_id": [
+        "users.id",
+        "NO ACTION"
+      ],
+      "org_id": [
+        "organizations.id",
+        "CASCADE"
+      ],
+      "terminal_id": [
+        "pos_terminals.id",
+        "CASCADE"
+      ]
+    },
+    "pk": [
+      "id"
+    ],
+    "unique": []
+  },
+  "pos_terminals": {
+    "columns": {
+      "created_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "id": "UUID",
+      "is_active": "BOOLEAN",
+      "last_used_at": "TIMESTAMP WITHOUT TIME ZONE?",
+      "org_id": "UUID",
+      "store_id": "UUID",
+      "terminal_name": "TEXT",
+      "terminal_number": "TEXT"
+    },
+    "fk": {
+      "org_id": [
+        "organizations.id",
+        "CASCADE"
+      ],
+      "store_id": [
+        "stores.id",
+        "CASCADE"
+      ]
+    },
+    "pk": [
+      "id"
+    ],
+    "unique": []
+  },
+  "products": {
+    "columns": {
+      "barcode": "TEXT?",
+      "brand": "TEXT?",
+      "buying_cost": "NUMERIC(10, 2)",
+      "category": "TEXT",
+      "created_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "description": "TEXT?",
+      "expiry_date": "DATE?",
+      "id": "UUID",
+      "is_active": "BOOLEAN",
+      "manufacturing_date": "DATE?",
+      "min_stock_level": "INTEGER?",
+      "mrp": "NUMERIC(10, 2)",
+      "name": "TEXT",
+      "org_id": "UUID",
+      "qr_code": "TEXT?",
+      "qr_code_image": "TEXT?",
+      "quantity_in_stock": "INTEGER?",
+      "unit": "TEXT?",
+      "updated_at": "TIMESTAMP WITHOUT TIME ZONE"
+    },
+    "fk": {
+      "org_id": [
+        "organizations.id",
+        "CASCADE"
+      ]
+    },
+    "pk": [
+      "id"
+    ],
+    "unique": []
+  },
+  "role_permissions": {
+    "columns": {
+      "permission_id": "INTEGER",
+      "role_id": "INTEGER"
+    },
+    "fk": {
+      "permission_id": [
+        "permissions.id",
+        "CASCADE"
+      ],
+      "role_id": [
+        "roles.id",
+        "CASCADE"
+      ]
+    },
+    "pk": [],
+    "unique": []
+  },
+  "roles": {
+    "columns": {
+      "created_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "description": "TEXT?",
+      "id": "INTEGER",
+      "name": "VARCHAR(64)"
+    },
+    "fk": {},
+    "pk": [
+      "id"
+    ],
+    "unique": [
+      [
+        "name"
+      ]
+    ]
+  },
+  "sessions": {
+    "columns": {
+      "created_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "expires_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "id": "UUID",
+      "ip_address": "TEXT?",
+      "org_id": "UUID?",
+      "refresh_token_hash": "TEXT",
+      "revoked_at": "TIMESTAMP WITHOUT TIME ZONE?",
+      "user_agent": "TEXT?",
+      "user_id": "INTEGER"
+    },
+    "fk": {
+      "org_id": [
+        "organizations.id",
+        "SET NULL"
+      ],
+      "user_id": [
+        "users.id",
+        "CASCADE"
+      ]
+    },
+    "pk": [
+      "id"
+    ],
+    "unique": []
+  },
+  "split_payments": {
+    "columns": {
+      "amount": "NUMERIC(10, 2)",
+      "bill_id": "UUID",
+      "created_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "id": "UUID",
+      "org_id": "UUID",
+      "payment_method": "TEXT",
+      "transaction_id": "TEXT?"
+    },
+    "fk": {
+      "bill_id": [
+        "bills.id",
+        "CASCADE"
+      ],
+      "org_id": [
+        "organizations.id",
+        "CASCADE"
+      ]
+    },
+    "pk": [
+      "id"
+    ],
+    "unique": []
+  },
+  "stores": {
+    "columns": {
+      "created_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "id": "UUID",
+      "name": "TEXT",
+      "org_id": "UUID"
+    },
+    "fk": {
+      "org_id": [
+        "organizations.id",
+        "CASCADE"
+      ]
+    },
+    "pk": [
+      "id"
+    ],
+    "unique": []
+  },
+  "user_invites": {
+    "columns": {
+      "accepted_at": "TIMESTAMP WITHOUT TIME ZONE?",
+      "created_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "email": "TEXT",
+      "expires_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "full_name": "TEXT?",
+      "id": "UUID",
+      "org_id": "UUID",
+      "phone": "TEXT?",
+      "responded_at": "TIMESTAMP WITHOUT TIME ZONE?",
+      "role_id": "INTEGER",
+      "store_id": "UUID?",
+      "token_hash": "TEXT"
+    },
+    "fk": {
+      "org_id": [
+        "organizations.id",
+        "CASCADE"
+      ],
+      "role_id": [
+        "roles.id",
+        "CASCADE"
+      ],
+      "store_id": [
+        "stores.id",
+        "SET NULL"
+      ]
+    },
+    "pk": [
+      "id"
+    ],
+    "unique": []
+  },
+  "user_roles": {
+    "columns": {
+      "created_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "id": "INTEGER",
+      "org_id": "UUID",
+      "role_id": "INTEGER",
+      "store_id": "UUID?",
+      "user_id": "INTEGER"
+    },
+    "fk": {
+      "org_id": [
+        "organizations.id",
+        "CASCADE"
+      ],
+      "role_id": [
+        "roles.id",
+        "CASCADE"
+      ],
+      "store_id": [
+        "stores.id",
+        "CASCADE"
+      ],
+      "user_id": [
+        "users.id",
+        "CASCADE"
+      ]
+    },
+    "pk": [
+      "id"
+    ],
+    "unique": [
+      [
+        "user_id",
+        "org_id",
+        "role_id"
+      ]
+    ]
+  },
+  "users": {
+    "columns": {
+      "created_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "email": "TEXT",
+      "full_name": "TEXT?",
+      "id": "INTEGER",
+      "is_active": "BOOLEAN",
+      "password": "TEXT",
+      "phone": "TEXT?",
+      "role": "TEXT",
+      "updated_at": "TIMESTAMP WITHOUT TIME ZONE",
+      "username": "TEXT"
+    },
+    "fk": {},
+    "pk": [
+      "id"
+    ],
+    "unique": [
+      [
+        "username"
+      ],
+      [
+        "email"
+      ]
+    ]
+  }
+}

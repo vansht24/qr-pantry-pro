@@ -1,0 +1,172 @@
+{
+  "get plans": [
+    200,
+    [
+      "ok",
+      "plans"
+    ]
+  ],
+  "post auth/register-organization": [
+    201,
+    [
+      "admin",
+      "message",
+      "organization",
+      "stores"
+    ]
+  ],
+  "post auth/login": [
+    200,
+    [
+      "message",
+      "sessionId",
+      "user"
+    ]
+  ],
+  "get auth/me": [
+    200,
+    [
+      "sessionId",
+      "user"
+    ]
+  ],
+  "get org/current": [
+    200,
+    [
+      "orgId"
+    ]
+  ],
+  "post products": [
+    201,
+    [
+      "barcode",
+      "brand",
+      "buying_cost",
+      "category",
+      "created_at",
+      "description",
+      "expiry_date",
+      "id",
+      "is_active",
+      "manufacturing_date",
+      "min_stock_level",
+      "mrp",
+      "name",
+      "org_id",
+      "qr_code",
+      "qr_code_image",
+      "quantity_in_stock",
+      "unit",
+      "updated_at"
+    ]
+  ],
+  "get products": [
+    200,
+    [
+      "0"
+    ]
+  ],
+  "get products/search/A001": [
+    200,
+    [
+      "barcode",
+      "brand",
+      "buying_cost",
+      "category",
+      "created_at",
+      "description",
+      "expiry_date",
+      "id",
+      "is_active",
+      "manufacturing_date",
+      "min_stock_level",
+      "mrp",
+      "name",
+      "org_id",
+      "qr_code",
+      "qr_code_image",
+      "quantity_in_stock",
+      "unit",
+      "updated_at"
+    ]
+  ],
+  "get dashboard/stats": [
+    200,
+    [
+      "expiringProducts",
+      "expiringProductsList",
+      "lowStock",
+      "lowStockProducts",
+      "todaySales",
+      "totalCustomers",
+      "totalProducts",
+      "totalRevenue"
+    ]
+  ],
+  "get subscription/status": [
+    200,
+    [
+      "isDeveloper",
+      "limits",
+      "plan",
+      "status",
+      "subscriptionId"
+    ]
+  ],
+  "get profile/organization": [
+    200,
+    [
+      "allStores",
+      "currentStore",
+      "organization",
+      "role"
+    ]
+  ],
+  "post customers": [
+    201,
+    [
+      "address",
+      "created_at",
+      "email",
+      "id",
+      "name",
+      "org_id",
+      "phone"
+    ]
+  ],
+  "get customers": [
+    200,
+    [
+      "0"
+    ]
+  ],
+  "get bills": [
+    200,
+    []
+  ],
+  "get analytics": [
+    200,
+    [
+      "averageBillValue",
+      "dailySales",
+      "newCustomers",
+      "period",
+      "repeatCustomers",
+      "revenueByCategory",
+      "revenueByPaymentMethod",
+      "storeNames",
+      "topCustomers",
+      "topProducts",
+      "totalBills",
+      "totalRevenue",
+      "totalStores",
+      "uniqueCustomers"
+    ]
+  ],
+  "post auth/logout": [
+    200,
+    [
+      "message"
+    ]
+  ]
+}

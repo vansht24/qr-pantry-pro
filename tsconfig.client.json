@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["client/src/**/*", "shared/**/*"],
+  "compilerOptions": { "incremental": true, "tsBuildInfoFile": "./node_modules/.cache/client.tsbuildinfo" }
+}

@@ -1,0 +1,51 @@
+name: pantrypal-local
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: pantrypal_dev
+      POSTGRES_USER: pantry
+      POSTGRES_PASSWORD: ${DEMO_DB_PASSWORD:?Run python3 scripts/demo_env.py}
+    volumes:
+      - demo-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U pantry -d pantrypal_dev"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  app:
+    build:
+      context: .
+      target: api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: development
+      PAYMENT_MODE: mock
+      STORE_EXPIRY_CUTOFF: "${STORE_EXPIRY_CUTOFF:-24:00}"
+      ENABLE_EMAIL_INVITES: "false"
+      ENABLE_SMS_INVITES: "false"
+      DATABASE_URL: postgresql://pantry:${DEMO_DB_PASSWORD:?}@db:5432/pantrypal_dev
+      APP_BASE_URL: http://localhost:${DEMO_PORT:-8787}
+      CORS_ORIGINS: http://localhost:${DEMO_PORT:-8787},http://127.0.0.1:${DEMO_PORT:-8787}
+      JWT_ACCESS_SECRET: ${DEMO_ACCESS_SECRET:?}
+      JWT_REFRESH_SECRET: ${DEMO_REFRESH_SECRET:?}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?}
+    command: ["sh","-ec","python -m backend.demo && exec uvicorn backend.main:app --host 0.0.0.0 --port 5000 --no-access-log"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request as u; u.urlopen('http://127.0.0.1:5000/health/ready', timeout=2)"]
+      interval: 4s
+      timeout: 3s
+      retries: 25
+  nginx:
+    build:
+      context: .
+      target: web
+    ports:
+      - "127.0.0.1:${DEMO_PORT:-8787}:80"
+    depends_on:
+      app:
+        condition: service_healthy
+volumes:
+  demo-postgres:

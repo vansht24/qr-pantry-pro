@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    
+    <!-- Razorpay Performance Optimization -->
+    <link rel="dns-prefetch" href="https://checkout.razorpay.com" />
+    <link rel="preconnect" href="https://checkout.razorpay.com" crossorigin />
+    <link rel="preconnect" href="https://api.razorpay.com" crossorigin />
+    
+    <meta http-equiv="Content-Security-Policy" content="
+      script-src 'self' https://checkout.razorpay.com;
+      script-src-elem 'self' https://checkout.razorpay.com;
+      frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com;
+      connect-src 'self' https://lumberjack.razorpay.com https://api.razorpay.com https://checkout.razorpay.com;
+    ">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  <!-- Removed Replit dev banner to avoid CSP/external script issues in local dev -->
+  </body>
+</html>
